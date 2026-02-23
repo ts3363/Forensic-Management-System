@@ -1,0 +1,52 @@
+<!-- templates/officer_management.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Officer Management</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #4b0082;
+            color: white;
+            text-align: center;
+        }
+        table {
+            margin: auto;
+            border-collapse: collapse;
+            width: 80%;
+        }
+        th, td {
+            border: 1px solid white;
+            padding: 10px;
+        }
+        th {
+            background-color: #6a0dad;
+        }
+    </style>
+</head>
+<body>
+    <h2>Officer Management</h2>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Contact</th>
+            <th>City</th>
+            <th>Address</th>
+        </tr>
+        {% for officer in officers %}
+        <tr>
+            <td>{{ officer.id }}</td>
+            <td>{{ officer.name }}</td>
+            <td>{{ officer.email }}</td>
+            <td>{{ officer.contact }}</td>
+            <td>{{ officer.city }}</td>
+            <td>{{ officer.address }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

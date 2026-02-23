@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab Information</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <style>
+        body {
+            background-color: #6B2A8F;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        .info-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 600px;
+            margin: 20px auto;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="info-card">
+        <h2>Lab Information</h2>
+        <p>Welcome to the Forensics Laboratory Information Center.</p>
+        <p>Our facility is equipped with state-of-the-art tools for digital forensics, DNA analysis, and fingerprint processing.</p>
+        <hr>
+        <p><strong>Status:</strong> Operational</p>
+        <p><strong>Location:</strong> Main Wing, Floor 2</p>
+    </div>
+    <a href="{{ url_for('home') }}" style="color: white; text-decoration: none; border: 1px solid white; padding: 10px; border-radius: 5px;">Back to Home</a>
+</body>
+</html>

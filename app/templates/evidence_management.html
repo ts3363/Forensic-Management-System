@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evidence Management</title>
+</head>
+<body>
+    <h1>Evidence Management</h1>
+    
+    <form method="POST" enctype="multipart/form-data">
+        <label for="photo">Photo:</label>
+        <input type="file" name="photo" required><br>
+        
+        <label for="fingerprint">Fingerprint:</label>
+        <input type="file" name="fingerprint" required><br>
+        
+        <label for="lab_id">Lab ID:</label>
+        <input type="number" name="lab_id"><br>
+        
+        <label for="case_id">Case ID:</label>
+        <input type="number" name="case_id"><br>
+        
+        <label for="photo_date">Photo Date:</label>
+        <input type="date" name="photo_date"><br>
+        
+        <label for="processing_method">Processing Method:</label>
+        <input type="text" name="processing_method"><br>
+        
+        <button type="submit">Add Evidence</button>
+    </form>
+
+    <h2>Existing Evidence</h2>
+    <table border="1">
+        <tr>
+            <th>Photo ID</th>
+            <th>Lab ID</th>
+            <th>Case ID</th>
+            <th>Photo Date</th>
+            <th>Processing Method</th>
+        </tr>
+        {% for ev in evidence %}
+        <tr>
+            <td>{{ ev.PHOTO_ID }}</td>
+            <td>{{ ev.LAB_ID }}</td>
+            <td>{{ ev.CASE_ID }}</td>
+            <td>{{ ev.PHOTO_DATE }}</td>
+            <td>{{ ev.PROCESSING_METHOD }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <a href="{{ url_for('home') }}">Back to Home</a>
+</body>
+</html>

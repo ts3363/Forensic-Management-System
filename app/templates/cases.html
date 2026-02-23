@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Dashboard</title>
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+        }
+        th {
+            background-color: #f4f4f4;
+        }
+    </style>
+</head>
+<body>
+    <h1>Case Dashboard</h1>
+    
+    <!-- Form to add new case -->
+    <form method="POST" action="{{ url_for('cases_dashboard') }}">
+        <label for="case_id">Case ID:</label>
+        <input type="number" name="case_id" required><br>
+        
+        <label for="officer_id">Officer ID:</label>
+        <input type="number" name="officer_id"><br>
+        
+        <label for="date">Date:</label>
+        <input type="date" name="date" required><br>
+        
+        <label for="status">Status:</label>
+        <input type="text" name="status" maxlength="10"><br>
+        
+        <label for="address">Address:</label>
+        <input type="text" name="address" required><br>
+        
+        <button type="submit">Add Case</button>
+    </form>
+
+    <!-- Table to display existing cases -->
+    <h2>Existing Cases</h2>
+    <table>
+        <tr>
+            <th>Case ID</th>
+            <th>Officer ID</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Address</th>
+        </tr>
+        {% for case in cases %}
+        <tr>
+            <td>{{ case['CASE_ID'] }}</td>
+            <td>{{ case['OFFICER_ID'] }}</td>
+            <td>{{ case['DATE'] }}</td>
+            <td>{{ case['STATUS'] }}</td>
+            <td>{{ case['ADDRESS'] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Access Logs</title>
+    <style>
+        body {
+            background-color: #4b0082; /* Dark purple background */
+            color: white;
+            text-align: center;
+            font-family: Arial, sans-serif;
+        }
+        table {
+            margin: auto;
+            border-collapse: collapse;
+            width: 70%;
+        }
+        table, th, td {
+            border: 1px solid white;
+        }
+        th, td {
+            padding: 10px;
+        }
+        th {
+            background-color: #6a0dad;
+        }
+    </style>
+</head>
+<body>
+    <h2>Access Logs</h2>
+    <table>
+        <tr>
+            <th>User</th>
+            <th>Logged In</th>
+            <th>Logged Out</th>
+        </tr>
+        {% for log in logs %}
+        <tr>
+            <td>{{ log[0] }}</td>
+            <td>{{ log[1] }}</td>
+            <td>{{ log[2] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
